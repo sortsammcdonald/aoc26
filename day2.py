@@ -9,10 +9,6 @@ V = {'R':1, 'O':2, 'Y':3, 'G':4, 'B':5, 'V':6}
 
 tables = {"R":R, "O":O, "Y":Y, "G":G, "B":B, "V":V}
 
-#test ="VVVVVV"
-
-#for i in test:
-#    print(R[i])
 
 def check_val(waypoints):
     waypoints = waypoints.upper()
