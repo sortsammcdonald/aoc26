@@ -9,17 +9,23 @@ V = {'R':1, 'O':2, 'Y':3, 'G':4, 'B':5, 'V':6}
 
 tables = {"R":R, "O":O, "Y":Y, "G":G, "B":B, "V":V}
 
-test ="ROYGB"
+#test ="VVVVVV"
 
 #for i in test:
 #    print(R[i])
 
 def check_val(waypoints):
+    waypoints = waypoints.upper()
+    distances = []
     for idx, ch in enumerate(waypoints):
         if idx == 0:
-            print(R[ch])
+            distances.append(R[ch])
         else:
             prev = waypoints[idx - 1]
-            print(tables[prev][ch])
+            distances.append(tables[prev][ch])
+    total_distance = sum(distances)
+    print(total_distance)
+    return total_distance
 
-check_val(test)
+with open("input2.txt") as f:
+    check_val(f.read().strip())
