@@ -5,8 +5,8 @@ with open("input.txt", "r") as f:
     counts = Counter(line.strip() for line in f)
 #    print(counts[0])    
     
-sorted_keys = sorted(counts.items(), key=lambda item: item[1], reverse=True)
+sorted_items = sorted(counts.items(), key=lambda item: item[1], reverse=True)
 
-total = prod(int(sorted_keys[i][0]) for i in range(3))
+total = prod(int(sorted_items[i][0]) for i in range(3))
 
 print(total)
