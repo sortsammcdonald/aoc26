@@ -1,6 +1,4 @@
-# define what a square is
-#
-
+__file__
 import numpy as np
 
 with open("day3_ex.txt") as f:
@@ -8,27 +6,26 @@ with open("day3_ex.txt") as f:
 
 grid = np.array([list(line) for line in lines])   # shape (n_rows, n_cols)
 
-mask = grid == '#'
-mask.shape          # same as grid — True where cell is '#'
+point = grid == '#'
+point.shape          # same as grid — True where cell is '#'
 
-grid[mask]          # 1D array of all '#' characters
-np.sum(mask)        # count of '#'
+grid[point]          # 1D array of all '#' characters
+np.sum(point)        # count of '#'
 
 rows, cols = np.where(grid == '#')   # indices of every '#'
 
 print(rows, cols)
-# rows[i], cols[i] is one position
 
-# ch = "#"
-# with open("day3_ex.txt") as f:
-#     lines = f.read().splitlines()
+# SQUARE - takes row and column values
+def square(rows, cols):
+    pos1 = [rows[0], cols[0]]
+    pos2 = [rows[0], cols[1]]
+    pos3 = [rows[1], cols[0]]
+    pos4 = [rows[1], cols[1]]
 
-# for line in lines:
-#     first = line.find(ch)
-#     if first == -1:
-#         continue
-#     last = line.find(ch, first + 1)
-#     if last == -1:
-#         continue
-#     horiz = last - first + 1
-#     print(horiz)
+    print(pos1,pos2,pos3,pos4)
+# HAS 4 POINTS
+# SLIDE IS DISTANCE BETWEEN POINTS
+# EQUAL DISTANCE BETWEEN ALL POINTS
+
+square(rows, cols)
