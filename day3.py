@@ -1,4 +1,5 @@
 import numpy as np
+from itertools import combinations
 
 with open("day3_ex.txt") as f:
     lines = f.read().splitlines()
@@ -43,16 +44,20 @@ def square(rows, cols):
     return len(sides) == 1 and top_side > 0
 
 
-squares = []
-
 def count_squares(rows, cols):
-    counter = 0
-    for len(grid)
-    if square(rows,cols):
-        counter +=1
-    else:
-        square(rows,cols)
-# for each square found append to squares list
-#
-# verify square exists 
-print(square(rows, cols))
+    points = [(int(r), int(c)) for r, c in zip(rows, cols)]
+    squares = []
+
+    # square() checks one group of 4 points, so try every group of 4 '#'
+    for combo in combinations(points, 4):
+        combo_rows = np.array([r for r, c in combo])
+        combo_cols = np.array([c for r, c in combo])
+        if square(combo_rows, combo_cols):
+            squares.append(combo)
+
+    return squares
+
+
+squares = count_squares(rows, cols)
+print(len(squares))
+print(squares)
