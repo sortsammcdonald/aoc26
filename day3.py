@@ -43,4 +43,16 @@ def square(rows, cols):
     return len(sides) == 1 and top_side > 0
 
 
+squares = []
+
+def count_squares(rows, cols):
+    counter = 0
+    for len(grid)
+    if square(rows,cols):
+        counter +=1
+    else:
+        square(rows,cols)
+# for each square found append to squares list
+#
+# verify square exists 
 print(square(rows, cols))
